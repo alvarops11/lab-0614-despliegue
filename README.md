@@ -113,15 +113,19 @@ python -c "import json,pathlib; p=pathlib.Path('logs/nginx/app_access.json.log')
 
 ```text
 .
-├── .gitignore
-├── docker-compose.yml
-├── README.md
-├── app/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── server.js
-├── nginx/
-│   ├── certs/                 # Certificado y clave locales; la clave no se versiona
-│   └── conf.d/app.conf
-└── logs/nginx/                # Logs generados; excluidos de Git
-
+|-- .gitignore
+|-- docker-compose.yml
+|-- README.md
+|-- app/
+|   |-- Dockerfile
+|   |-- package.json
+|   `-- server.js
+|-- docs/
+|   `-- DespliegueSeguroCapasDocker.md
+|-- nginx/
+|   |-- certs/
+|   |   |-- app.daw.local.crt
+|   |   `-- app.daw.local.key  (solo local; excluida de Git)
+|   `-- conf.d/app.conf
+`-- logs/nginx/  (logs locales; excluidos de Git)
+```
