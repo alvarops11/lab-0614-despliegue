@@ -116,5 +116,4 @@ python -c "import json,pathlib; p=pathlib.Path('logs/nginx/app_access.json.log')
 │   ├── certs/                 # Certificado y clave locales; la clave no se versiona
 │   └── conf.d/app.conf
 └── logs/nginx/                # Logs generados; excluidos de Git
-```
-"# lab-0614-despliegue" 
+
