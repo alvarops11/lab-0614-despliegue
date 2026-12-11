@@ -1,0 +1,23 @@
+# Dependencias y artefactos de Node.js
+node_modules/
+**/node_modules/
+npm-debug.log*
+
+# Credenciales privadas: nunca versionar claves TLS
+nginx/certs/*.key
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# Logs generados durante la ejecución
+logs/nginx/*.log
+*.log
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
