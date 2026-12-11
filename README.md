@@ -34,6 +34,12 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 
 En PowerShell, crea antes el directorio con `New-Item -ItemType Directory -Force nginx/certs` y ejecuta el mismo comando `openssl req` en una sola línea. La clave `nginx/certs/app.daw.local.key` está excluida por `.gitignore`; no la añadas al repositorio. El certificado es autofirmado y solo sirve para el laboratorio, por lo que `curl` requiere `-k` en las pruebas HTTPS.
 
+Si OpenSSL no está instalado en Windows, puedes generar el certificado y su clave con Docker Desktop:
+
+```powershell
+New-Item -ItemType Directory -Force nginx/certs | Out-Null
+docker run --rm -v "${PWD}/nginx/certs:/certs" alpine/openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /certs/app.daw.local.key -out /certs/app.daw.local.crt -subj "/CN=app.daw.local/O=DAW/OU=DAW0614" -addext "subjectAltName=DNS:app.daw.local,DNS:localhost,IP:127.0.0.1"
+```
 ## Despliegue
 
 ```sh
@@ -80,7 +86,9 @@ docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 sh -c "
 ```
 
 
-La respuesta real posterior a la reconstrucción confirma que `/api/info` propaga `Host`, `X-Real-IP`, `X-Forwarded-For` y `X-Forwarded-Proto`.`r`n`r`nLos logs JSON incluyen marcas temporales, estado, latencia y metadatos del upstream, útiles para filtrar y correlacionar solicitudes en Loki o ELK; `error.log` queda separado para diagnosticar fallos de Nginx. Comprueba el parseo después de generar tráfico:
+La respuesta real posterior a la reconstrucción confirma que `/api/info` propaga `Host`, `X-Real-IP`, `X-Forwarded-For` y `X-Forwarded-Proto`.
+
+Los logs JSON incluyen marcas temporales, estado, latencia y metadatos del upstream, útiles para filtrar y correlacionar solicitudes en Loki o ELK; `error.log` queda separado para diagnosticar fallos de Nginx. Comprueba el parseo después de generar tráfico:
 
 ```powershell
 python -c "import json,pathlib; p=pathlib.Path('logs/nginx/app_access.json.log'); lines=p.read_text(encoding='utf-8').splitlines(); [json.loads(x) for x in lines]; print(f'JSON válido: {len(lines)} líneas parseadas')"
